@@ -3,7 +3,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/dm-sans-400.woff2") format("woff2");
+  src: url("../fonts/dm-sans-400.woff2") format("woff2"),
+       url("../fonts/dm-sans-400.ttf") format("truetype");
 }
 
 @font-face {
@@ -11,7 +12,8 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("../fonts/dm-sans-500.woff2") format("woff2");
+  src: url("../fonts/dm-sans-500.woff2") format("woff2"),
+       url("../fonts/dm-sans-500.ttf") format("truetype");
 }
 
 @font-face {
@@ -19,7 +21,8 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../fonts/dm-sans-600.woff2") format("woff2");
+  src: url("../fonts/dm-sans-600.woff2") format("woff2"),
+       url("../fonts/dm-sans-600.ttf") format("truetype");
 }
 
 @font-face {
@@ -27,7 +30,8 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/dm-sans-700.woff2") format("woff2");
+  src: url("../fonts/dm-sans-700.woff2") format("woff2"),
+       url("../fonts/dm-sans-700.ttf") format("truetype");
 }
 
 @font-face {
@@ -35,7 +39,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/libre-caslon-display.woff2") format("woff2");
+  src: url("../fonts/libre-caslon-display.woff2") format("woff2"),
+       url("../fonts/libre-caslon-display.ttf") format("truetype");
 }
 
 :root {
