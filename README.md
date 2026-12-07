@@ -1,79 +1,77 @@
-# BTA-SPOT — Black Thorne Academy Lost & Found Portal
+# BTA-SPOT — Black Thorne Academy Lost & Found (Cloudflare Workers)
 
-BTA-SPOT is a campus Lost and Found web application for **Black Thorne Academy** built with PHP, PostgreSQL, vanilla JavaScript, and a local Python semantic matching service.
+BTA-SPOT is a campus Lost and Found web application for **Black Thorne Academy**, built to run 100% natively on **Cloudflare Workers + Workers Static Assets + D1 + Workers AI** (with optional **R2** object storage).
 
-## Features
+## Architecture
 
-- **Student Portal** — Browse turned-in campus items, report lost belongings, view AI-assisted potential matches, submit ownership claims with photo evidence, and track claim status and notifications.
-- **Staff Desk** — Manage found-item inventory, review student registrations, verify ownership claims with full-resolution evidence inspection, record optional rejection reasons, and manage staff roles (`super_admin`, `admin`, `ac_reviewer`).
-- **Semantic Matching** — Scores similarity between lost reports and turned-in items using `intfloat/multilingual-e5-small`.
+- **Frontend (`public/`)** — Served globally via Cloudflare Workers Static Assets with strict Content Security Policy and security headers.
+- **Backend (`src/`)** — TypeScript Cloudflare Worker handling Student Portal and Staff Desk operations, role-based access control (`super_admin`, `admin`, `ac_reviewer`), CSRF protection, same-origin checks, and rate limiting.
+- **Database (`migrations/`)** — Cloudflare D1 (SQLite) storing items, lost reports, ownership claims, evidence, notifications, sessions, and lossless image chunks (automatically uses Cloudflare R2 when a `BUCKET` binding is added).
+- **Semantic Matching** — Powered by Cloudflare Workers AI (`@cf/baai/bge-m3`, 1,024-dim multilingual embeddings) with D1 embedding caching.
 
 ## Security Highlights
 
-- Separation of least-privilege PostgreSQL roles between student and staff operations.
-- Staff backend access restricted to localhost, private LAN subnets, or explicitly configured `ADMIN_ALLOWED_IPS`.
-- Strict HTTP security headers, Content Security Policy, `HttpOnly` / `SameSite=Strict` sessions, CSRF validation, same-origin checks, and login/auth rate limiting.
-- Uploaded student IDs, claim photos, and evidence images stored outside the public web root and served only through authenticated ownership/role checks.
-- No secrets, credentials, or uploaded user media are committed to this repository.
+- No secrets, credentials, API keys, default passwords, or uploaded user media are committed to this repository.
+- Server-side sessions stored in D1 with `HttpOnly`, `SameSite=Strict`, and `Secure` (`__Host-` prefix over HTTPS) cookies, rotated on login and logout.
+- Passwords hashed with Web Crypto `PBKDF2-SHA256` (100,000 iterations) and verified in constant time.
+- Optional `ADMIN_ALLOWED_IPS` Worker secret to restrict Staff Desk access to campus IP addresses (or layer Cloudflare Zero Trust Access in front of `/api/admin/*`).
+- Student ID photos are permanently purged from storage upon registration approval/rejection and claim decisions.
 
 ## Prerequisites
 
-- **PHP 8.1+** with `pdo_pgsql`, `curl`, `gd`, and `fileinfo` extensions enabled
-- **PostgreSQL 14+**
-- **Python 3.10+** (for the semantic matching service)
+- **Node.js 22.18+**
+- **Cloudflare CLI (`cf`)**: `npm install --global cf`
 
-## Setup
+## Setup & Deployment
 
-### 1. Create the Database & Roles
-
-Create a PostgreSQL database (for example, `bta_spot_db`), then run the SQL scripts in order:
-
-1. `sql/lostandfounddb_script.sql` — creates tables, constraints, indexes, and helper functions.
-2. `sql/lostandfounddb_necessary_data_script.sql` — seeds required categories and campus locations.
-3. `sql/lostandfounddb_role_creation_sample_script.sql` — update the two placeholder passwords before executing to create least-privilege application roles.
-
-### 2. Create Your Initial Super Administrator
-
-No default administrator passwords are included in the repository. Generate a strong password hash locally with PHP and insert your first `super_admin` record into `admins`:
+### 1. Install Dependencies
 
 ```bash
-php -r "echo password_hash('REPLACE_WITH_STRONG_PASSWORD', PASSWORD_BCRYPT, ['cost' => 12]), PHP_EOL;"
+npm install
+```
+
+### 2. Run Local Verification & Build
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+### 3. Apply D1 Schema & Required Lookup Data
+
+Create a D1 database (or use an existing one in `cloudflare.config.ts`) and apply `migrations/0001_initial.sql` and `migrations/0002_seed_lookups.sql`.
+
+### 4. Create Your Initial Super Administrator
+
+Generate a PBKDF2-SHA256 password hash locally and insert your first `super_admin` record into D1:
+
+```bash
+node -e '
+const crypto = require("crypto");
+const pass = "REPLACE_WITH_STRONG_PASSWORD";
+const salt = crypto.randomBytes(16);
+const derived = crypto.pbkdf2Sync(pass, salt, 100000, 32, "sha256");
+console.log(["pbkdf2_sha256", "100000", salt.toString("base64"), derived.toString("base64")].join("$"));
+'
 ```
 
 ```sql
 INSERT INTO admins (name, password, role)
-VALUES ('Your Admin Name', '<bcrypt-hash-from-above>', 'super_admin');
+VALUES ('Super Administrator', '<hash-from-above>', 'super_admin');
 ```
 
-### 3. Configure Environment Variables
-
-Copy `.env.example` to `.env` and fill in your PostgreSQL credentials (and optional EmailJS / TextBee notification settings):
+### 5. Deploy to Cloudflare
 
 ```bash
-cp .env.example .env
+cf auth login
+cf deploy
 ```
 
-Keep `.env` strictly on the host machine and never commit it to version control.
+### Optional Worker Secrets
 
-### 4. Start the Semantic Matching Service
+Set optional notification or IP-restriction secrets via Cloudflare secrets (never commit them):
 
-```bash
-cd semantic_service
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-python main.py
-```
-
-The matching service binds to `127.0.0.1:8100` by default.
-
-### 5. Run the Web Application
-
-On Windows, run `run.bat`, or start PHP's built-in router from the project root:
-
-```bash
-php -d upload_max_filesize=10M -d post_max_size=32M -d max_file_uploads=20 -S 127.0.0.1:8000 -t public public/router.php
-```
-
-Open `http://127.0.0.1:8000/` in your browser. For production deployments, point your web server's document root to `public/` behind HTTPS so `src/`, `sql/`, `storage/`, and `.env` remain completely outside the web root.
+- `ADMIN_ALLOWED_IPS` — comma-separated list of IPs permitted to access Staff Desk endpoints
+- `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_BASE_URL`
+- `TEXTBEE_API_KEY`, `TEXTBEE_BASE_URL`
