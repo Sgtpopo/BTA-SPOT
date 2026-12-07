@@ -1,0 +1,34 @@
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Local database credentials script
+sql/lostandfounddb_role_creation_script.sql
+sql/*_local.sql
+
+# Python virtual environment & bytecode
+semantic_service/.venv/
+semantic_service/__pycache__/
+__pycache__/
+*.pyc
+
+# Logs & IDE settings
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Uploaded user media & generated thumbnails (keep folder placeholders)
+/storage/items/*
+!/storage/items/.gitkeep
+/storage/lost-reports/*
+!/storage/lost-reports/.gitkeep
+/storage/claims/*
+!/storage/claims/.gitkeep
+/storage/claim-evidence/*
+!/storage/claim-evidence/.gitkeep
+/storage/student-id/*
+!/storage/student-id/.gitkeep
+/storage/.thumbs/

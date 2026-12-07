@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15180f">
+  <meta name="description" content="BTA-SPOT — Black Thorne Academy Campus Lost &amp; Found Portal in Biringan City.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
+  <title>BTA-SPOT · Black Thorne Academy Lost &amp; Found</title>
+  <link rel="icon" href="assets/bta-crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/bta-spot.css">
+  <script defer src="js/bta-core.js"></script>
+  <script defer src="js/bta-student.js"></script>
+  <script defer src="js/bta-app.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Uniform SVG Icon Sprite Library -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.35-4.35"/></symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="icon-id-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M7 16h10"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="icon-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></symbol>
+    <symbol id="icon-archive" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></symbol>
+    <symbol id="icon-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+    <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></symbol>
+    <symbol id="icon-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+    <symbol id="icon-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  </svg>
+
+  <!-- Unified Institutional Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-group">
+        <button id="staff-mobile-menu-btn" class="header-icon-btn staff-menu-btn hidden" type="button" aria-label="Toggle staff navigation" title="Toggle staff navigation" aria-expanded="false" aria-controls="staff-rail">
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+        </button>
+        <button id="brand-home-btn" class="brand-link" type="button" aria-label="BTA-SPOT home">
+          <img class="brand-crest" src="assets/bta-crest.svg" alt="" width="42" height="42">
+          <span class="brand-copy">
+            <span class="brand-name">BTA-SPOT</span>
+            <span class="brand-sub">Black Thorne Academy · Biringan City</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <button id="open-help-btn" class="header-icon-btn" type="button" aria-label="How BTA-SPOT works" title="How BTA-SPOT works">
+          <svg class="icon" aria-hidden="true"><use href="#icon-help"/></svg>
+        </button>
+
+        <!-- Student Utility Bar -->
+        <div id="student-user-bar" class="header-group hidden">
+          <button id="open-notifications-btn" class="header-icon-btn" type="button" aria-label="Notifications" title="Notifications">
+            <svg class="icon" aria-hidden="true"><use href="#icon-bell"/></svg>
+            <span id="notif-badge" class="badge-count hidden">0</span>
+            <span id="notif-sr-label" class="sr-only">0 unread notifications</span>
+          </button>
+          <button id="open-profile-btn" class="account-chip" type="button" aria-label="Open student profile and alert settings">
+            <span id="header-student-name" class="account-name">Student</span>
+            <span id="header-student-number" class="account-sub tabular"></span>
+          </button>
+          <button id="student-logout-btn" class="header-signout" type="button" aria-label="Sign out of student account">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-logout"/></svg>
+            <span class="signout-label">Sign out</span>
+          </button>
+        </div>
+
+        <!-- Staff Utility Bar -->
+        <div id="staff-user-bar" class="header-group hidden">
+          <span class="account-chip static">
+            <span id="header-staff-name" class="account-name">Staff</span>
+            <span id="header-staff-role" class="account-sub"></span>
+          </span>
+          <button id="staff-logout-btn" class="header-signout" type="button" aria-label="Sign out of staff console">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-logout"/></svg>
+            <span class="signout-label">Sign out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Student Secondary Navigation (shown when authenticated in Student Portal) -->
+  <nav id="student-nav" class="student-subnav hidden" aria-label="Student workspace">
+    <div class="student-subnav-inner">
+      <div class="nav-tabs" role="tablist" aria-label="Student portal sections">
+        <button id="nav-tab-catalog" class="nav-tab active" role="tab" aria-selected="true" aria-controls="tab-catalog" data-student-tab="catalog" type="button">Found Items</button>
+        <button id="nav-tab-reports" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-reports" data-student-tab="reports" type="button">
+          My Reports <span id="matches-nav-badge" class="badge-count gold hidden">0</span>
+        </button>
+        <button id="nav-tab-claims" class="nav-tab" role="tab" aria-selected="false" aria-controls="tab-claims" data-student-tab="claims" type="button">My Claims</button>
+      </div>
+      <button id="open-report-tab-btn" class="btn btn-primary btn-sm" type="button">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-plus"/></svg>
+        <span>Report <span class="nav-cta-extra">Lost Item</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main-content" class="main-root" tabindex="-1">
+    <!-- ============================================================
+         UNAUTHENTICATED STAGE (Student Auth + Staff Auth Unified)
+         ============================================================ -->
+    <div id="auth-stage">
+      <section class="auth-band" aria-labelledby="auth-stage-heading">
+        <div class="auth-grid">
+          <div class="auth-intro">
+            <h1 id="auth-stage-heading" class="auth-headline">Lost something on campus?<br>Let's bring it <em>home.</em></h1>
+            <p class="auth-mobile-context">Black Thorne Academy · Office of Student Services, Biringan City</p>
+          </div>
+
+          <div class="auth-card">
+            <!-- Student Auth Panel -->
+            <div id="student-auth-panel">
+              <div id="auth-segmented" class="segmented" role="tablist" aria-label="Student account access">
+                <button id="auth-tab-login" class="active" role="tab" aria-selected="true" aria-controls="login-form" data-auth-mode="login" type="button">Sign In</button>
+                <button id="auth-tab-register" role="tab" aria-selected="false" aria-controls="register-form" data-auth-mode="register" type="button">Create Account</button>
+              </div>
+
+              <!-- Student Login Form -->
+              <form id="login-form" novalidate>
+                <div class="auth-card-head">
+                  <h2>Student Sign In</h2>
+                  <p>Use your registered email address or student number.</p>
+                </div>
+                <div class="form-grid">
+                  <div class="field span-2">
+                    <label for="login-identifier">Email or Student Number <span class="req-mark">*</span></label>
+                    <input id="login-identifier" class="input" name="identifier" type="text" required autocomplete="username" placeholder="2027-1023-01-1 or student@example.com">
+                    <span id="err-login-identifier" class="field-error hidden"></span>
+                  </div>
+                  <div class="field span-2">
+                    <label for="login-password">Password <span class="req-mark">*</span></label>
+                    <div class="password-wrap">
+                      <input id="login-password" class="input" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+                      <button class="password-toggle" type="button" data-toggle-pass="login-password" aria-label="Show password" aria-pressed="false">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                      </button>
+                    </div>
+                    <span id="err-login-password" class="field-error hidden"></span>
+                    <div>
+                      <button id="open-forgot-btn" class="btn-link" type="button">Forgot password?</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="login-alert" class="alert hidden" role="status"></div>
+                <div class="form-actions">
+                  <button class="btn btn-gold btn-block" type="submit">Sign In to BTA-SPOT</button>
+                </div>
+              </form>
+
+              <!-- Student Register Form -->
+              <form id="register-form" class="hidden" enctype="multipart/form-data" novalidate>
+                <div class="auth-card-head">
+                  <h2>Create Student Account</h2>
+                  <p>Office of Student Services staff verify each registration before sign-in is enabled. You will be notified through your chosen alert channel once review is complete.</p>
+                </div>
+                <div class="form-grid">
+                  <div class="field span-2">
+                    <label for="reg-name">Full Name <span class="req-mark">*</span></label>
+                    <input id="reg-name" class="input" name="full_name" type="text" required maxlength="150" autocomplete="name" placeholder="Juan Dela Cruz">
+                    <span id="err-reg-name" class="field-error hidden"></span>
+                  </div>
+                  <div class="field">
+                    <label for="reg-number">Student Number <span class="req-mark">*</span></label>
+                    <input id="reg-number" class="input" name="student_number" type="text" required maxlength="50" placeholder="2027-1023-01-1">
+                    <span id="err-reg-number" class="field-error hidden"></span>
+                  </div>
+                  <div class="field">
+                    <label for="reg-pref">Preferred Alert Channel</label>
+                    <select id="reg-pref" class="select" name="default_contact_pref">
+                      <option value="email">Email</option>
+                      <option value="sms">SMS</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="reg-email">Email Address <span id="reg-email-req">(Required)</span></label>
+                    <input id="reg-email" class="input" name="email" type="email" maxlength="150" autocomplete="email" placeholder="student@example.com">
+                    <span id="err-reg-email" class="field-error hidden"></span>
+                  </div>
+                  <div class="field">
+                    <label for="reg-phone">Phone Number <span id="reg-phone-req">(Optional)</span></label>
+                    <input id="reg-phone" class="input" name="phone_number" type="tel" maxlength="50" autocomplete="tel" placeholder="09171234567 or +639171234567">
+                    <span class="field-hint">Format: 09XXXXXXXXX or +639XXXXXXXXX</span>
+                    <span id="err-reg-phone" class="field-error hidden"></span>
+                  </div>
+                  <div class="field">
+                    <label for="reg-pass">Password (min 8 chars) <span class="req-mark">*</span></label>
+                    <div class="password-wrap">
+                      <input id="reg-pass" class="input" name="password" type="password" required minlength="8" autocomplete="new-password">
+                      <button class="password-toggle" type="button" data-toggle-pass="reg-pass" aria-label="Show password" aria-pressed="false">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                      </button>
+                    </div>
+                    <span id="err-reg-pass" class="field-error hidden"></span>
+                  </div>
+                  <div class="field">
+                    <label for="reg-confirm">Confirm Password <span class="req-mark">*</span></label>
+                    <div class="password-wrap">
+                      <input id="reg-confirm" class="input" name="confirm_password" type="password" required minlength="8" autocomplete="new-password">
+                      <button class="password-toggle" type="button" data-toggle-pass="reg-confirm" aria-label="Show password" aria-pressed="false">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                      </button>
+                    </div>
+                    <span id="err-reg-confirm" class="field-error hidden"></span>
+                  </div>
+                  <div class="field span-2">
+                    <label for="reg-id">Academy Student ID Photo <span class="req-mark">*</span> <span class="field-hint">(JPEG, PNG, or WebP · max 5 MB)</span></label>
+                    <div class="dropzone">
+                      <div class="dropzone-info">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-id-card"/></svg>
+                        <span id="reg-id-label">Upload a clear photo of your student ID</span>
+                      </div>
+                      <label class="btn btn-secondary btn-sm" for="reg-id">Choose Image</label>
+                      <input id="reg-id" class="sr-only" name="student_id" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.jfif,.png,.webp" required>
+                    </div>
+                    <div id="reg-id-preview" class="upload-previews"></div>
+                    <span id="err-reg-id" class="field-error hidden"></span>
+                    <div class="privacy-note">
+                      <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-shield"/></svg>
+                      <span>Used solely to confirm Black Thorne Academy enrollment and permanently purged after account review. <strong>Lost your wallet or Student ID?</strong> Visit the Office of Student Services — Lost &amp; Found Desk (Mon–Fri, 8:00 AM – 5:00 PM) in person for assistance.</span>
+                    </div>
+                  </div>
+                </div>
+                <div id="register-alert" class="alert hidden" role="status"></div>
+                <div class="form-actions">
+                  <button class="btn btn-gold btn-block" type="submit">Submit Registration for Review</button>
+                </div>
+              </form>
+
+              <!-- Progressive Password Reset Panel -->
+              <div id="reset-panel" class="hidden">
+                <div class="back-row">
+                  <button id="back-to-login-btn" class="btn-link" type="button">
+                    <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+                    <span>Back to Sign In</span>
+                  </button>
+                </div>
+
+                <form id="forgot-form" novalidate>
+                  <div class="auth-card-head">
+                    <h2>Reset Password</h2>
+                    <p>Enter your email or student number to receive a single-use 6-digit code via your alert channel.</p>
+                  </div>
+                  <div class="form-grid">
+                    <div class="field span-2">
+                      <label for="forgot-identifier">Email or Student Number <span class="req-mark">*</span></label>
+                      <input id="forgot-identifier" class="input" name="identifier" type="text" required placeholder="2027-1023-01-1 or student@example.com">
+                      <span id="err-forgot-identifier" class="field-error hidden"></span>
+                    </div>
+                  </div>
+                  <div id="forgot-alert" class="alert hidden" role="status"></div>
+                  <div class="form-actions form-actions-between">
+                    <button id="show-reset-step2-btn" class="btn-link" type="button">I already have a 6-digit code</button>
+                    <button class="btn btn-primary" type="submit">Send Reset Code</button>
+                  </div>
+                </form>
+
+                <form id="reset-password-form" class="hidden reset-divider" novalidate>
+                  <div class="form-grid">
+                    <div class="field span-2">
+                      <label for="reset-token">6-Digit Reset Code <span class="req-mark">*</span></label>
+                      <input id="reset-token" class="input tabular" name="token" type="text" required maxlength="12" placeholder="Enter 6-digit code">
+                      <span id="err-reset-token" class="field-error hidden"></span>
+                    </div>
+                    <div class="field">
+                      <label for="reset-pass">New Password (min 8 chars) <span class="req-mark">*</span></label>
+                      <div class="password-wrap">
+                        <input id="reset-pass" class="input" name="password" type="password" required minlength="8" autocomplete="new-password">
+                        <button class="password-toggle" type="button" data-toggle-pass="reset-pass" aria-label="Show password" aria-pressed="false">
+                          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                        </button>
+                      </div>
+                      <span id="err-reset-pass" class="field-error hidden"></span>
+                    </div>
+                    <div class="field">
+                      <label for="reset-confirm">Confirm New Password <span class="req-mark">*</span></label>
+                      <div class="password-wrap">
+                        <input id="reset-confirm" class="input" name="confirm_password" type="password" required minlength="8" autocomplete="new-password">
+                        <button class="password-toggle" type="button" data-toggle-pass="reset-confirm" aria-label="Show password" aria-pressed="false">
+                          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                        </button>
+                      </div>
+                      <span id="err-reset-confirm" class="field-error hidden"></span>
+                    </div>
+                  </div>
+                  <div id="reset-alert" class="alert hidden" role="status"></div>
+                  <div class="form-actions">
+                    <button class="btn btn-gold btn-block" type="submit">Update Password</button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="student-to-staff-row" class="auth-alt-switch">
+                <span>Office of Student Services custodian?</span>
+                <button class="btn-link" type="button" data-portal-mode="staff">Sign in at Staff Desk</button>
+              </div>
+            </div>
+
+            <!-- Staff Auth Panel -->
+            <div id="staff-auth-panel" class="hidden">
+              <div class="auth-card-head">
+                <h2>Staff &amp; Admin Sign In</h2>
+                <p>Enter your Black Thorne Academy staff account name and password.</p>
+              </div>
+              <form id="staff-login-form" novalidate>
+                <div class="form-grid">
+                  <div class="field span-2">
+                    <label for="staff-name">Staff Name <span class="req-mark">*</span></label>
+                    <input id="staff-name" class="input" name="name" type="text" required autocomplete="username" placeholder="Enter your staff username">
+                    <span id="err-staff-name" class="field-error hidden"></span>
+                  </div>
+                  <div class="field span-2">
+                    <label for="staff-password">Password <span class="req-mark">*</span></label>
+                    <div class="password-wrap">
+                      <input id="staff-password" class="input" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+                      <button class="password-toggle" type="button" data-toggle-pass="staff-password" aria-label="Show password" aria-pressed="false">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                      </button>
+                    </div>
+                    <span id="err-staff-password" class="field-error hidden"></span>
+                  </div>
+                </div>
+                <div id="staff-login-alert" class="alert hidden" role="status"></div>
+                <div class="form-actions">
+                  <button class="btn btn-primary btn-block" type="submit">Sign In to Staff Console</button>
+                </div>
+              </form>
+              <div class="auth-alt-switch">
+                <span>Looking for a misplaced item?</span>
+                <button class="btn-link" type="button" data-portal-mode="student">Switch to Student Portal</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-editorial-details">
+            <p id="auth-stage-lede" class="auth-lede">Sign in with your verified Black Thorne Academy account to search turned-in property around Biringan City, receive automatic match alerts, and verify ownership safely.</p>
+            <ul id="auth-assurance-list" class="auth-assurance-list">
+              <li>
+                <span class="assurance-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#icon-search"/></svg></span>
+                <span><strong>Private campus inventory</strong> — browse unclaimed belongings logged at the Office of Student Services without spoiling identifying proof.</span>
+              </li>
+              <li>
+                <span class="assurance-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#icon-sparkles"/></svg></span>
+                <span><strong>Instant match checking</strong> — every lost report automatically checks current and incoming turn-ins and notifies you via Email or SMS.</span>
+              </li>
+              <li>
+                <span class="assurance-icon" aria-hidden="true"><svg class="icon icon-sm"><use href="#icon-shield"/></svg></span>
+                <span><strong>Automatic ID photo purge</strong> — Student ID photos uploaded for registration are permanently deleted from storage once review finishes.</span>
+              </li>
+            </ul>
+            <div class="auth-desk-meta">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-pin"/></svg>
+              <span><strong>Office of Student Services — Lost &amp; Found Desk</strong> · Black Thorne Academy, Biringan City · Mon–Fri, 8:00 AM – 5:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-wave wave-dark-to-cream" aria-hidden="true">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none" focusable="false">
+          <path class="section-wave-fill" d="M0 24C190 73 379 2 620 23C859 44 1055 4 1440 35V84H0Z"/>
+          <path class="section-wave-line" d="M0 24C190 73 379 2 620 23C859 44 1055 4 1440 35"/>
+        </svg>
+      </div>
+
+      <section class="custody-band" aria-labelledby="custody-how-heading">
+        <div class="custody-intro">
+          <h2 id="custody-how-heading">How property custody works at Black Thorne Academy.</h2>
+          <p>Every surrendered item enters a clear, verifiable custody record designed to reunite belongings quickly while preventing false claims.</p>
+        </div>
+        <div class="custody-steps">
+          <article class="custody-card">
+            <span class="custody-num">01</span>
+            <h3>Search or file a loss report</h3>
+            <p>Browse unclaimed belongings logged across campus zones or file a missing item report in under a minute so BTA-SPOT watches incoming turn-ins for you.</p>
+          </article>
+          <article class="custody-card">
+            <span class="custody-num">02</span>
+            <h3>Review matches &amp; prove ownership</h3>
+            <p>When a found item matches your report, inspect its description and answer structured ownership questions or attach receipts and older photos.</p>
+          </article>
+          <article class="custody-card">
+            <span class="custody-num">03</span>
+            <h3>Collect at the Biringan desk</h3>
+            <p>Once approved by our desk staff, visit the Office of Student Services at Black Thorne Academy, Biringan City with your Claim Code and physical Student ID.</p>
+          </article>
+        </div>
+        <div class="finder-callout" role="note" aria-labelledby="finder-callout-heading">
+          <div class="finder-callout-icon" aria-hidden="true">
+            <svg class="icon"><use href="#icon-pin"/></svg>
+          </div>
+          <div>
+            <h3 id="finder-callout-heading">Found someone else&rsquo;s item on campus?</h3>
+            <p>Please turn found belongings directly in to the <strong>Office of Student Services — Lost &amp; Found Desk</strong> (Black Thorne Academy, Biringan City · Mon–Fri, 8:00 AM – 5:00 PM). Staff log surrendered items into BTA-SPOT so the owner can verify ownership and collect them safely.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         AUTHENTICATED STUDENT WORKSPACE
+         ============================================================ -->
+    <div id="student-workspace" class="workspace-wrap hidden">
+      <!-- Tab: Found Items Catalog -->
+      <section id="tab-catalog" class="student-tab-panel" role="tabpanel" aria-labelledby="nav-tab-catalog">
+        <div class="section-header">
+          <div>
+            <h1>Found Items on Campus</h1>
+            <p>Unclaimed property currently held at the Black Thorne Academy Lost &amp; Found desk in Biringan City.</p>
+          </div>
+        </div>
+
+        <div id="catalog-match-alert" class="global-match-banner hidden">
+          <div class="global-match-copy">
+            <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg>
+            <span id="catalog-match-alert-text"></span>
+          </div>
+          <button id="catalog-match-alert-btn" class="btn btn-primary btn-sm" type="button" data-jump-tab="reports">Inspect Matches</button>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-search"/></svg>
+              <label class="sr-only" for="filter-title">Search found items by name, description, or location</label>
+              <input id="filter-title" class="input" type="search" placeholder="Search by item name, color, brand, or description">
+            </div>
+            <button id="toggle-filters-btn" class="btn btn-secondary filter-toggle-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-drawer">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-filter"/></svg>
+              <span>Filters</span>
+              <span id="active-filter-count" class="badge-count hidden">0</span>
+            </button>
+          </div>
+
+          <div id="category-chips" class="chip-row" aria-label="Quick category filters"></div>
+
+          <div id="catalog-filter-drawer" class="filter-drawer">
+            <div class="field">
+              <label for="filter-location">Campus Zone &amp; Location</label>
+              <select id="filter-location" class="select">
+                <option value="">All locations</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-date">Date Found</label>
+              <input id="filter-date" class="input" type="date">
+            </div>
+            <div>
+              <button id="filter-reset-btn" class="btn btn-secondary" type="button">Clear Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <div id="catalog-summary" class="tabular" role="status">Loading found items…</div>
+          <div id="active-filters-chips" class="active-filters"></div>
+        </div>
+
+        <div id="catalog-container" class="items-grid" aria-live="polite"></div>
+        <div class="finder-inline-note" role="note">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-pin"/></svg>
+          <span><strong>Found someone&rsquo;s item?</strong> Bring it to the Office of Student Services — Lost &amp; Found Desk (Mon–Fri, 8:00 AM – 5:00 PM) so staff can log it and notify the owner.</span>
+        </div>
+      </section>
+
+      <!-- Tab: Report Lost Item -->
+      <section id="tab-report" class="student-tab-panel hidden" role="tabpanel" aria-labelledby="tab-report-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="tab-report-heading">Report a Lost Item</h1>
+            <p>BTA-SPOT immediately compares your report against unclaimed items and sends alerts when a match arrives.</p>
+          </div>
+        </div>
+
+        <div id="report-form-layout" class="form-layout">
+          <form id="lost-report-form" class="panel form-shell" enctype="multipart/form-data" novalidate>
+            <div id="report-contact-banner" class="contact-strip">
+              <span>Match alerts will be sent via your default contact channel.</span>
+              <button id="report-edit-contact-btn" class="btn-link" type="button">Update in Profile</button>
+            </div>
+
+            <div id="report-draft-banner" class="contact-strip hidden">
+              <span>Saved draft restored from this session.</span>
+              <button id="clear-report-draft-btn" class="btn-link" type="button">Clear draft</button>
+            </div>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="report-title">What did you lose? <span class="req-mark">*</span></label>
+                <input id="report-title" class="input" name="title" type="text" required maxlength="255" placeholder="e.g. Black leather bifold wallet or Casio FX-991ES Plus">
+                <span id="err-report-title" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="report-category">Category <span class="req-mark">*</span></label>
+                <select id="report-category" class="select" name="category_id" required>
+                  <option value="">Select category</option>
+                </select>
+                <span id="err-report-category" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="report-location">Last Seen Location <span class="req-mark">*</span></label>
+                <select id="report-location" class="select" name="location_id" required>
+                  <option value="">Select location</option>
+                </select>
+                <span id="err-report-location" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="report-date">Date Lost <span class="field-hint">(Optional)</span></label>
+                <input id="report-date" class="input" name="date_lost" type="date">
+                <span class="field-hint">Philippine Standard Time</span>
+                <span id="err-report-date" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="report-time">Approximate Time Lost <span class="field-hint">(Optional)</span></label>
+                <input id="report-time" class="input" name="time_lost" type="time">
+                <span class="field-hint">Leave blank if you aren&rsquo;t sure of the time</span>
+                <span id="err-report-time" class="field-error hidden"></span>
+              </div>
+              <div class="field span-2">
+                <label for="report-description">Identifying Details <span class="field-hint">(Optional)</span></label>
+                <textarea id="report-description" class="textarea" name="description" placeholder="Include color, brand, contents, stickers, case, or unique marks to improve match accuracy"></textarea>
+              </div>
+              <div class="field span-2">
+                <label for="report-images">Reference Photos <span class="field-hint">(Optional · up to 5 JPEG/PNG/WebP images, max 5 MB each)</span></label>
+                <div class="dropzone">
+                  <div class="dropzone-info">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>
+                    <span>Attach photos of your item if you have any</span>
+                  </div>
+                  <label class="btn btn-secondary btn-sm" for="report-images">Add Photos</label>
+                  <input id="report-images" class="sr-only" name="images[]" type="file" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.jfif,.png,.webp">
+                </div>
+                <div id="report-images-preview" class="upload-previews"></div>
+                <span id="err-report-images" class="field-error hidden"></span>
+              </div>
+            </div>
+            <div id="report-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions">
+              <button class="btn btn-secondary" type="button" data-jump-tab="catalog">Back to Catalog</button>
+              <button class="btn btn-primary" type="submit">Submit Lost Report</button>
+            </div>
+          </form>
+
+          <aside class="tips-aside" aria-label="Reporting guidance">
+            <h2>Tips for Faster Matching</h2>
+            <ul class="tips-list">
+              <li>Include brand names, colors, and model numbers in the item title.</li>
+              <li>Mention distinct clues such as stickers, keychains, pouches, or scuffed corners.</li>
+              <li>Your draft stays saved while you navigate tabs, and possible matches appear immediately after submitting.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Post-Submit Report Confirmation + Instant Matches -->
+        <div id="report-confirmation-view" class="form-shell hidden">
+          <div class="confirm-banner">
+            <h2>Lost Report Submitted</h2>
+            <p id="confirm-report-summary"></p>
+            <div class="confirm-code-row">
+              <span id="confirm-report-code" class="code-text"></span>
+              <button id="copy-report-code-btn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-copy"/></svg>
+                <span>Copy Code</span>
+              </button>
+            </div>
+          </div>
+
+          <section id="instant-matches-section" aria-labelledby="instant-matches-heading">
+            <h2 id="instant-matches-heading" class="matches-section-heading">Possible Matches Found</h2>
+            <div id="instant-matches-list"></div>
+          </section>
+
+          <div class="form-actions form-actions-start">
+            <button class="btn btn-primary" type="button" data-jump-tab="reports">View All My Reports</button>
+            <button id="submit-another-report-btn" class="btn btn-secondary" type="button">Submit Another Report</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: My Lost Reports -->
+      <section id="tab-reports" class="student-tab-panel hidden" role="tabpanel" aria-labelledby="nav-tab-reports">
+        <div class="section-header">
+          <div>
+            <h1>My Lost Reports</h1>
+            <p>Review active reports, inspect automatic matches, or cancel a report once your item is found.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-jump-tab="report">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-plus"/></svg>
+            <span>New Lost Report</span>
+          </button>
+        </div>
+        <div id="reports-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: My Claims -->
+      <section id="tab-claims" class="student-tab-panel hidden" role="tabpanel" aria-labelledby="nav-tab-claims">
+        <div class="section-header">
+          <div>
+            <h1>My Claims</h1>
+            <p>Track verification status, submitted ownership proof, and pickup instructions at Black Thorne Academy.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" type="button" data-jump-tab="catalog">Browse Found Items</button>
+        </div>
+        <div id="claims-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Notifications -->
+      <section id="tab-notifications" class="student-tab-panel hidden" role="tabpanel" aria-labelledby="tab-notifications-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="tab-notifications-heading">Notifications</h1>
+            <p>Updates about account approval, possible item matches, reports, and claim decisions.</p>
+          </div>
+          <button id="mark-all-read-btn" class="btn btn-secondary btn-sm" type="button" disabled>Mark all read</button>
+        </div>
+        <div id="notifications-container" aria-live="polite"></div>
+      </section>
+
+      <!-- Tab: Profile & Security -->
+      <section id="tab-profile" class="student-tab-panel hidden" role="tabpanel" aria-labelledby="tab-profile-heading">
+        <div class="section-header">
+          <div>
+            <h1 id="tab-profile-heading">Student Profile &amp; Security</h1>
+            <p>Keep your contact details and alert preference current so match notices reach you promptly.</p>
+          </div>
+        </div>
+
+        <div class="form-shell">
+          <form id="profile-contact-form" class="panel" novalidate>
+            <h2 class="panel-heading">Contact &amp; Alert Preferences</h2>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="prof-name">Full Name <span class="req-mark">*</span></label>
+                <input id="prof-name" class="input" name="full_name" type="text" required maxlength="150" autocomplete="name">
+                <span id="err-prof-name" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-number">Student Number <span class="req-mark">*</span></label>
+                <input id="prof-number" class="input" name="student_number" type="text" required maxlength="50">
+                <span id="err-prof-number" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-pref">Preferred Alert Channel</label>
+                <select id="prof-pref" class="select" name="default_contact_pref">
+                  <option value="email">Email</option>
+                  <option value="sms">SMS</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="prof-email">Email Address <span id="prof-email-req">(Required)</span></label>
+                <input id="prof-email" class="input" name="email" type="email" maxlength="150" autocomplete="email">
+                <span id="err-prof-email" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-phone">Phone Number <span id="prof-phone-req">(Optional)</span></label>
+                <input id="prof-phone" class="input" name="phone_number" type="tel" maxlength="50" autocomplete="tel" placeholder="09171234567">
+                <span id="err-prof-phone" class="field-error hidden"></span>
+              </div>
+            </div>
+            <div id="profile-contact-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save Contact Details</button>
+            </div>
+          </form>
+
+          <form id="profile-password-form" class="panel" novalidate>
+            <input id="prof-pass-username" type="text" name="username" autocomplete="username" class="sr-only" tabindex="-1" aria-hidden="true" readonly>
+            <h2 class="panel-heading-tight">Password &amp; Security</h2>
+            <p class="panel-sub">Change your account password independently from your contact details.</p>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="prof-current-pass">Current Password <span class="req-mark">*</span></label>
+                <div class="password-wrap">
+                  <input id="prof-current-pass" class="input" name="current_password" type="password" required autocomplete="current-password">
+                  <button class="password-toggle" type="button" data-toggle-pass="prof-current-pass" aria-label="Show password" aria-pressed="false">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                  </button>
+                </div>
+                <span id="err-prof-current-pass" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-new-pass">New Password (min 8 chars) <span class="req-mark">*</span></label>
+                <div class="password-wrap">
+                  <input id="prof-new-pass" class="input" name="password" type="password" required minlength="8" autocomplete="new-password">
+                  <button class="password-toggle" type="button" data-toggle-pass="prof-new-pass" aria-label="Show password" aria-pressed="false">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                  </button>
+                </div>
+                <span id="err-prof-new-pass" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="prof-confirm-pass">Confirm New Password <span class="req-mark">*</span></label>
+                <div class="password-wrap">
+                  <input id="prof-confirm-pass" class="input" name="confirm_password" type="password" required minlength="8" autocomplete="new-password">
+                  <button class="password-toggle" type="button" data-toggle-pass="prof-confirm-pass" aria-label="Show password" aria-pressed="false">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                  </button>
+                </div>
+                <span id="err-prof-confirm-pass" class="field-error hidden"></span>
+              </div>
+            </div>
+            <div id="profile-password-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Change Password</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================
+         AUTHENTICATED STAFF OPERATIONS CONSOLE
+         ============================================================ -->
+    <div id="staff-workspace" class="staff-shell hidden">
+      <div id="staff-backdrop" class="staff-backdrop" aria-hidden="true"></div>
+
+      <aside id="staff-rail" class="staff-rail" aria-label="Staff console navigation">
+        <div id="staff-rail-add-wrap" class="staff-rail-cta">
+          <button id="rail-add-item-btn" class="btn btn-gold btn-block" type="button">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-plus"/></svg>
+            <span>Log Found Item</span>
+          </button>
+        </div>
+
+        <div class="staff-rail-group">Desk Operations</div>
+        <div role="tablist" aria-orientation="vertical" aria-label="Staff console sections">
+          <button id="staff-tab-btn-dashboard" class="staff-nav-btn active" role="tab" aria-selected="true" aria-controls="staff-tab-dashboard" data-staff-tab="dashboard" data-roles="admin,super_admin" type="button">
+            <span class="staff-nav-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-dashboard"/></svg><span>Overview</span></span>
+          </button>
+          <button id="staff-tab-btn-items" class="staff-nav-btn" role="tab" aria-selected="false" aria-controls="staff-tab-items" data-staff-tab="items" data-roles="admin,super_admin" type="button">
+            <span class="staff-nav-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-tag"/></svg><span>Found Inventory</span></span>
+          </button>
+          <button id="staff-tab-btn-claims" class="staff-nav-btn" role="tab" aria-selected="false" aria-controls="staff-tab-claims" data-staff-tab="claims" data-roles="admin,super_admin" type="button">
+            <span class="staff-nav-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-clipboard"/></svg><span>Claims Review</span></span>
+            <span id="pending-claims-badge" class="badge-count gold hidden">0</span>
+          </button>
+          <button id="staff-tab-btn-reports" class="staff-nav-btn" role="tab" aria-selected="false" aria-controls="staff-tab-reports" data-staff-tab="reports" data-roles="admin,super_admin" type="button">
+            <span class="staff-nav-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-file-text"/></svg><span>Lost Reports</span></span>
+          </button>
+          <button id="staff-tab-btn-users" class="staff-nav-btn" role="tab" aria-selected="false" aria-controls="staff-tab-users" data-staff-tab="users" data-roles="ac_reviewer,admin,super_admin" type="button">
+            <span class="staff-nav-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-users"/></svg><span>Registrations</span></span>
+            <span id="pending-reg-badge" class="badge-count gold hidden">0</span>
+          </button>
+
+          <div id="staff-admin-group-lbl" class="staff-rail-group">Administration</div>
+          <button id="staff-tab-btn-admins" class="staff-nav-btn" role="tab" aria-selected="false" aria-controls="staff-tab-admins" data-staff-tab="admins" data-roles="super_admin" type="button">
+            <span class="staff-nav-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-shield"/></svg><span>Staff Accounts</span></span>
+          </button>
+          <button id="staff-tab-btn-settings" class="staff-nav-btn" role="tab" aria-selected="false" aria-controls="staff-tab-settings" data-staff-tab="settings" data-roles="super_admin" type="button">
+            <span class="staff-nav-label"><svg class="icon icon-sm" aria-hidden="true"><use href="#icon-settings"/></svg><span>System Health</span></span>
+          </button>
+        </div>
+
+        <div class="staff-rail-foot">
+          <strong>Office of Student Services</strong>
+          Black Thorne Academy<br>Biringan City · Mon–Fri 8AM–5PM
+        </div>
+      </aside>
+
+      <div class="staff-main">
+        <!-- Staff Tab: Overview -->
+        <section id="staff-tab-dashboard" class="staff-tab-panel" role="tabpanel" aria-labelledby="staff-tab-btn-dashboard">
+          <div class="section-header">
+            <div>
+              <h1>Operations Overview</h1>
+              <p>Select any counter or queued record below to inspect evidence and take action.</p>
+            </div>
+            <button id="open-add-item-quick-btn" class="btn btn-primary btn-sm staff-mobile-only-cta" type="button">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-plus"/></svg>
+              <span>Log Found Item</span>
+            </button>
+          </div>
+          <div id="dashboard-kpis" class="ledger-strip"></div>
+          <div id="dashboard-queues" class="dashboard-queues"></div>
+        </section>
+
+        <!-- Staff Tab: Found Items Inventory -->
+        <section id="staff-tab-items" class="staff-tab-panel hidden" role="tabpanel" aria-labelledby="staff-tab-btn-items">
+          <div class="section-header">
+            <div>
+              <h1>Found Items Inventory</h1>
+              <p>Log surrendered campus items, update descriptions or photos, and manage custody status.</p>
+            </div>
+            <button id="open-add-item-btn" class="btn btn-primary btn-sm" type="button">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-plus"/></svg>
+              <span>Add Found Item</span>
+            </button>
+          </div>
+
+          <div class="table-filters">
+            <div class="field">
+              <label for="admin-item-search">Search Title, Description, or Location</label>
+              <input id="admin-item-search" class="input" type="search" placeholder="Filter found items…">
+            </div>
+            <div class="field">
+              <label for="admin-item-filter-cat">Category</label>
+              <select id="admin-item-filter-cat" class="select">
+                <option value="">All categories</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="admin-item-filter-status">Status</label>
+              <select id="admin-item-filter-status" class="select">
+                <option value="">All statuses</option>
+                <option value="unclaimed">Unclaimed</option>
+                <option value="claimed">Claimed</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div>
+              <button id="admin-item-filter-reset" class="btn btn-secondary" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="admin-items-count" class="table-meta-bar tabular"></div>
+          <div id="admin-items-container" aria-live="polite"></div>
+        </section>
+
+        <!-- Staff Tab: Ownership Claims Review -->
+        <section id="staff-tab-claims" class="staff-tab-panel hidden" role="tabpanel" aria-labelledby="staff-tab-btn-claims">
+          <div class="section-header">
+            <div>
+              <h1>Ownership Claims Review</h1>
+              <p>Inspect claimant ownership answers and proof photos side by side against the item held on file.</p>
+            </div>
+          </div>
+
+          <div class="table-filters table-filters-3">
+            <div class="field">
+              <label for="admin-claim-search">Search Claimant, Code, or Item</label>
+              <input id="admin-claim-search" class="input" type="search" placeholder="e.g. Maria, CLM-2026-104215, wallet…">
+            </div>
+            <div class="field">
+              <label for="admin-claim-filter-status">Status</label>
+              <select id="admin-claim-filter-status" class="select">
+                <option value="">All statuses</option>
+                <option value="pending">Pending Review</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div>
+              <button id="admin-claim-filter-reset" class="btn btn-secondary" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="admin-claims-count" class="table-meta-bar tabular"></div>
+          <div id="admin-claims-container" aria-live="polite"></div>
+        </section>
+
+        <!-- Staff Tab: Student Lost Reports -->
+        <section id="staff-tab-reports" class="staff-tab-panel hidden" role="tabpanel" aria-labelledby="staff-tab-btn-reports">
+          <div class="section-header">
+            <div>
+              <h1>Student Lost Reports</h1>
+              <p>Review active student reports, inspect automatic matches, or mark reports resolved or cancelled.</p>
+            </div>
+          </div>
+
+          <div class="table-filters table-filters-3">
+            <div class="field">
+              <label for="admin-report-search">Search Student, Code, or Item</label>
+              <input id="admin-report-search" class="input" type="search" placeholder="e.g. LR-2026-104215, wallet…">
+            </div>
+            <div class="field">
+              <label for="admin-report-filter-status">Status</label>
+              <select id="admin-report-filter-status" class="select">
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="resolved">Resolved</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div>
+              <button id="admin-report-filter-reset" class="btn btn-secondary" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="admin-reports-count" class="table-meta-bar tabular"></div>
+          <div id="admin-reports-container" aria-live="polite"></div>
+        </section>
+
+        <!-- Staff Tab: Student Registrations & Accounts -->
+        <section id="staff-tab-users" class="staff-tab-panel hidden" role="tabpanel" aria-labelledby="staff-tab-btn-users">
+          <div class="section-header">
+            <div>
+              <h1>Student Registrations &amp; Accounts</h1>
+              <p>Verify uploaded Black Thorne Academy Student ID photos on pending registrations before granting access.</p>
+            </div>
+          </div>
+          <h2 class="sub-section-heading">Pending Registration Queue</h2>
+          <div id="pending-regs-container" class="section-spacer" aria-live="polite"></div>
+          <h2 class="sub-section-heading">All Student Accounts</h2>
+          <div id="all-users-container" aria-live="polite"></div>
+        </section>
+
+        <!-- Staff Tab: Staff Accounts (super_admin) -->
+        <section id="staff-tab-admins" class="staff-tab-panel hidden" role="tabpanel" aria-labelledby="staff-tab-btn-admins">
+          <div class="section-header">
+            <div>
+              <h1>Staff Accounts</h1>
+              <p>Provision and audit Administrator, Account Reviewer, and Super Admin accounts.</p>
+            </div>
+          </div>
+          <form id="add-admin-form" class="panel form-shell section-spacer" novalidate>
+            <h2 class="panel-heading">Add Staff Account</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="new-admin-name">Staff Name <span class="req-mark">*</span></label>
+                <input id="new-admin-name" class="input" name="name" type="text" required placeholder="Desk Reviewer">
+                <span id="err-new-admin-name" class="field-error hidden"></span>
+              </div>
+              <div class="field">
+                <label for="new-admin-role">Role</label>
+                <select id="new-admin-role" class="select" name="role">
+                  <option value="admin">Administrator</option>
+                  <option value="ac_reviewer">Account Reviewer</option>
+                  <option value="super_admin">Super Admin</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label for="new-admin-password">Password (min 8 chars) <span class="req-mark">*</span></label>
+                <div class="password-wrap">
+                  <input id="new-admin-password" class="input" name="password" type="password" required minlength="8" autocomplete="new-password">
+                  <button class="password-toggle" type="button" data-toggle-pass="new-admin-password" aria-label="Show password" aria-pressed="false">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-eye"/></svg>
+                  </button>
+                </div>
+                <span id="err-new-admin-password" class="field-error hidden"></span>
+              </div>
+            </div>
+            <div id="add-admin-alert" class="alert hidden" role="status"></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Create Staff Account</button>
+            </div>
+          </form>
+          <div id="admins-list-container" class="form-shell"></div>
+        </section>
+
+        <!-- Staff Tab: System Health (super_admin) -->
+        <section id="staff-tab-settings" class="staff-tab-panel hidden" role="tabpanel" aria-labelledby="staff-tab-btn-settings">
+          <div class="section-header">
+            <div>
+              <h1>System Integration Health</h1>
+              <p>Read-only notification gateway readiness. Provider secrets are managed strictly on the server host.</p>
+            </div>
+          </div>
+          <div id="settings-status-summary" class="settings-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Curved Wave Transition into Footer -->
+  <div class="section-wave wave-cream-to-footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 84" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="bta-footer-wave-fill" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="4%" stop-color="#11170d"/>
+          <stop offset="58%" stop-color="#262b14"/>
+          <stop offset="100%" stop-color="#473d14"/>
+        </linearGradient>
+      </defs>
+      <path class="section-wave-fill" d="M0 24C190 73 379 2 620 23C859 44 1055 4 1440 35V84H0Z"/>
+      <path class="section-wave-line" d="M0 24C190 73 379 2 620 23C859 44 1055 4 1440 35"/>
+    </svg>
+  </div>
+
+  <!-- Editorial Institutional Footer -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="assets/bta-crest.svg" alt="" width="52" height="52">
+        <div>
+          <p class="footer-brand-title">BTA-SPOT · Black Thorne Academy</p>
+          <p class="footer-brand-copy">Official campus lost-and-found custody portal for students and Office of Student Services staff in Biringan City.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h2>Pickup Desk</h2>
+        <p>Office of Student Services — Lost &amp; Found Desk<br>Black Thorne Academy, Biringan City<br>Mon–Fri · 8:00 AM – 5:00 PM</p>
+      </div>
+      <div class="footer-col">
+        <h2>Quick Access</h2>
+        <div class="footer-links">
+          <button id="footer-help-btn" class="footer-link-btn" type="button">How BTA-SPOT Works</button>
+          <button class="footer-link-btn" type="button" data-portal-mode="student">Student Recovery Portal</button>
+          <button id="footer-staff-link" class="footer-link-btn" type="button" data-portal-mode="staff">Staff Operations Console</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© 2026 BTA-SPOT · Black Thorne Academy, Biringan City</span>
+        <span>Student ID uploads are purged automatically after review.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SHARED NATIVE DIALOGS (Fixed Head, Scrollable Body, Sticky Foot)
+       ============================================================ -->
+
+  <!-- Modal: Found Item Detail (Student) -->
+  <dialog id="item-modal" class="modal" aria-labelledby="item-modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="item-modal-title">Found Item</h2>
+        <p id="item-modal-sub"></p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div id="item-modal-body" class="modal-body"></div>
+    <div id="item-modal-foot" class="modal-foot"></div>
+  </dialog>
+
+  <!-- Modal: Submit Ownership Claim (Student) -->
+  <dialog id="claim-modal" class="modal" aria-labelledby="claim-modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="claim-modal-title">Claim Found Item</h2>
+        <p>Answer whichever ownership questions apply or attach proof photos. You do not need to complete every box.</p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="claim-item-context"></div>
+      <form id="claim-form" enctype="multipart/form-data">
+        <input id="claim-item-id" type="hidden" name="item_id">
+        <div id="claim-questions-container" class="form-grid"></div>
+        <div class="form-grid claim-extra-grid">
+          <div class="field span-2">
+            <label for="claim-evidence-images" id="claim-q6-label">6. Supporting Proof Photos <span class="field-hint">(Optional · up to 5 JPEG/PNG/WebP images, max 5 MB each · stored at full original resolution)</span></label>
+            <div class="dropzone">
+              <div class="dropzone-info">
+                <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>
+                <span>Older photo of the item, receipt, box, serial number, or any supporting proof</span>
+              </div>
+              <label class="btn btn-secondary btn-sm" for="claim-evidence-images">Upload Proof Photos</label>
+              <input id="claim-evidence-images" class="sr-only" type="file" name="evidence_images[]" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.jfif,.png,.webp">
+            </div>
+            <div id="claim-evidence-preview" class="upload-previews"></div>
+          </div>
+        </div>
+        <div id="claim-alert" class="alert hidden" role="status"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+      <button class="btn btn-primary" type="submit" form="claim-form" id="claim-submit-btn">Submit Ownership Claim</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Matches / Claim Detail (Student) -->
+  <dialog id="detail-modal" class="modal" aria-labelledby="detail-modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="detail-modal-title">Details</h2>
+        <p id="detail-modal-sub"></p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div id="detail-modal-body" class="modal-body"></div>
+    <div id="detail-modal-foot" class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Add / Edit Found Item (Staff) -->
+  <dialog id="item-editor-modal" class="modal" aria-labelledby="item-editor-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="item-editor-title">Log New Found Item</h2>
+        <p id="item-editor-sub">Saving automatically checks active student lost reports for possible matches.</p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="item-editor-form" enctype="multipart/form-data" novalidate>
+        <input id="edit-item-id" type="hidden" value="">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="item-title">Item Title <span class="req-mark">*</span></label>
+            <input id="item-title" class="input" name="title" type="text" required maxlength="255" placeholder="e.g. Black leather wallet">
+            <span id="err-item-title" class="field-error hidden"></span>
+          </div>
+          <div class="field">
+            <label for="item-category">Category <span class="req-mark">*</span></label>
+            <select id="item-category" class="select" name="category_id" required></select>
+            <span id="err-item-category" class="field-error hidden"></span>
+          </div>
+          <div class="field">
+            <label for="item-location">Location Found <span class="req-mark">*</span></label>
+            <select id="item-location" class="select" name="location_id" required></select>
+            <span id="err-item-location" class="field-error hidden"></span>
+          </div>
+          <div class="field">
+            <label for="item-date">Date Found</label>
+            <input id="item-date" class="input" name="date_found" type="date">
+            <span class="field-hint">Philippine Standard Time</span>
+            <span id="err-item-date" class="field-error hidden"></span>
+          </div>
+          <div class="field">
+            <label for="item-time">Time Found</label>
+            <input id="item-time" class="input" name="time_found" type="time">
+            <span id="err-item-time" class="field-error hidden"></span>
+          </div>
+          <div id="item-status-field" class="field hidden">
+            <label for="item-status-select">Status</label>
+            <select id="item-status-select" class="select" name="status">
+              <option value="unclaimed">Unclaimed</option>
+              <option value="claimed">Claimed</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label for="item-submitted-by">Surrendered By (Optional)</label>
+            <input id="item-submitted-by" class="input" name="submitted_by" type="text" placeholder="Finder's name or campus guard post">
+          </div>
+          <div class="field span-2">
+            <label for="item-description">Description</label>
+            <textarea id="item-description" class="textarea" name="description" placeholder="Color, brand, contents, and identifying features"></textarea>
+          </div>
+          <div id="edit-existing-photos-wrap" class="field span-2 hidden">
+            <label>Current Item Photos</label>
+            <div id="edit-existing-images" class="upload-previews"></div>
+          </div>
+          <div class="field span-2">
+            <label for="item-images" id="item-images-label">Photos (Optional · up to 5 images, max 5 MB each)</label>
+            <div class="dropzone">
+              <div class="dropzone-info">
+                <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg>
+                <span>Select JPEG, PNG, or WebP images</span>
+              </div>
+              <label class="btn btn-secondary btn-sm" for="item-images">Choose Photos</label>
+              <input id="item-images" class="sr-only" name="images[]" type="file" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.jfif,.png,.webp">
+            </div>
+            <div id="item-images-preview" class="upload-previews"></div>
+          </div>
+        </div>
+        <div id="item-editor-alert" class="alert hidden" role="status"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+      <button id="item-editor-submit" class="btn btn-primary" type="submit" form="item-editor-form">Save Found Item</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Staff Inspection (Side-by-Side Claim Review / Student ID / Report Matches) -->
+  <dialog id="admin-detail-modal" class="modal" aria-labelledby="admin-detail-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="admin-detail-title">Details</h2>
+        <p id="admin-detail-sub"></p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div id="admin-detail-body" class="modal-body"></div>
+    <div id="admin-detail-foot" class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal>Close</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Shared Confirmation -->
+  <dialog id="confirm-modal" class="modal modal-sm" aria-labelledby="confirm-modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirm-modal-title">Confirm Action</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-modal-message"></p>
+      <div id="confirm-prompt-wrap" class="field hidden confirm-prompt-wrap">
+        <label id="confirm-prompt-label" for="confirm-prompt-input">Reason (Optional)</label>
+        <textarea id="confirm-prompt-input" class="textarea" rows="3" maxlength="500" placeholder=""></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button id="confirm-cancel-btn" class="btn btn-secondary" type="button" data-close-modal>Cancel</button>
+      <button id="confirm-ok-btn" class="btn btn-danger" type="button">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: How BTA-SPOT Works -->
+  <dialog id="help-modal" class="modal" aria-labelledby="help-modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="help-modal-title">How BTA-SPOT Works</h2>
+        <p>Black Thorne Academy Lost &amp; Found custody and pickup protocol</p>
+      </div>
+      <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div id="help-modal-body" class="modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" type="button" data-close-modal>Got it</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Full-Resolution Evidence Image Lightbox -->
+  <dialog id="image-lightbox" class="modal lightbox-modal" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <div class="lightbox-title-group">
+        <h2 id="lightbox-title">Evidence Photo</h2>
+        <p id="lightbox-meta" class="tabular">Loading full-resolution image…</p>
+      </div>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom-btn" class="btn btn-secondary btn-sm lightbox-btn" type="button" aria-pressed="false">
+          <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-zoom-in"/></svg>
+          <span>Actual Size (1:1)</span>
+        </button>
+        <a id="lightbox-open-raw" class="btn btn-secondary btn-sm lightbox-btn" href="#" target="_blank" rel="noopener noreferrer">
+          <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-external"/></svg>
+          <span>Open Original</span>
+        </a>
+        <button class="modal-close lightbox-close" type="button" data-close-modal aria-label="Close photo viewer">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <button id="lightbox-prev-btn" class="lightbox-nav lightbox-nav-prev hidden" type="button" aria-label="Previous photo">
+        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"/></svg>
+      </button>
+      <div id="lightbox-canvas" class="lightbox-canvas"></div>
+      <button id="lightbox-next-btn" class="lightbox-nav lightbox-nav-next hidden" type="button" aria-label="Next photo">
+        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-foot">
+      <span id="lightbox-caption" class="lightbox-caption"></span>
+      <span class="lightbox-hint">Click photo or press Z for 1:1 original pixels · Esc to close</span>
+    </div>
+  </dialog>
+
+  <!-- Shared Toast Notification (Top-Layer Popover so it renders above open dialogs) -->
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+    <button id="toast-undo-btn" class="toast-undo hidden" type="button">Undo</button>
+  </div>
+</body>
+
+</html>
