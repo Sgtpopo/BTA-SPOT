@@ -929,6 +929,18 @@ export async function handlePublicRequest(
 			currentUser.user_id,
 			`Your lost report ${report.report_code} has been cancelled.`,
 		);
+		dispatchExternalNotification(
+			ctx,
+			envObj,
+			{
+				full_name: currentUser.full_name,
+				email: currentUser.email,
+				phone_number: currentUser.phone_number,
+				contact_preference: currentUser.default_contact_pref,
+			},
+			`BTA-SPOT Lost Report Cancelled (${report.report_code})`,
+			`Hi ${currentUser.full_name}, your lost report ${report.report_code} has been cancelled.`,
+		);
 
 		return jsonResponse({
 			message: "Resource updated successfully.",

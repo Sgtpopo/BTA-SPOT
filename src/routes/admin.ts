@@ -597,6 +597,18 @@ export async function handleAdminRequest(
 					Number(updated.user_id),
 					`Your lost report ${updated.report_code} has been cancelled.`,
 				);
+				dispatchExternalNotification(
+					ctx,
+					envObj,
+					{
+						full_name: String(updated.full_name ?? "Student"),
+						email: (updated.email as string | null) ?? null,
+						phone_number: (updated.phone_number as string | null) ?? null,
+						contact_preference: String(updated.contact_preference ?? "email"),
+					},
+					`BTA-SPOT Lost Report Cancelled (${updated.report_code})`,
+					`Hi ${updated.full_name ?? "Student"}, your lost report ${updated.report_code} has been cancelled.`,
+				);
 			}
 			if (updated.status !== "active") {
 				await db.prepare("DELETE FROM potential_matches WHERE report_id = ?").bind(reportId).run();

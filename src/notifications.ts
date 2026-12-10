@@ -124,6 +124,8 @@ async function sendEmailViaEmailJs(
 				template_id: templateId,
 				user_id: publicKey,
 				template_params: {
+					email: toEmail,
+					body: message,
 					to_email: toEmail,
 					to_name: toName,
 					subject,
